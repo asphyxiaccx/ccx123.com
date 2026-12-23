@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CCX Systems Lab — Independent Engineering &amp; Agent Verification</title>
+  <meta name="description" content="Independent engineering lab operated by Chuxuan Cheng focused on agent-assisted binary/app analysis, reproducible verification harnesses, and long-horizon autonomous software engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #171d2b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e8edf5;
+      --muted: #9aa7bc;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --radius: 14px;
+      --max: 960px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(700px 360px at 90% 0%, rgba(52, 211, 153, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 36px 24px 72px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; font-size: 1rem; color: var(--text); }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px rgba(56, 189, 248, 0.55); }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; }
+    nav a { color: var(--muted); transition: color 0.15s ease; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 64px 0 40px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28); color: #bfe9ff; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.78rem; margin-bottom: 20px; }
+    h1 { margin: 0 0 18px; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; max-width: 19ch; }
+    .lead { margin: 0 0 28px; max-width: 62ch; color: var(--muted); font-size: 1.06rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 10px; font-weight: 500; font-size: 0.94rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease; }
+    .btn:hover { border-color: rgba(56, 189, 248, 0.55); background: var(--surface-2); text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #061018; border-color: transparent; font-weight: 600; }
+    .btn.primary:hover { filter: brightness(1.06); }
+    section { margin-top: 44px; }
+    h2 { margin: 0 0 16px; font-size: 1.2rem; letter-spacing: -0.015em; color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: linear-gradient(180deg, rgba(23, 29, 43, 0.72), rgba(18, 23, 34, 0.92)); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card .tag { display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.74rem; color: var(--accent-2); margin-bottom: 8px; letter-spacing: 0.02em; text-transform: uppercase; }
+    .card h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 600; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .mono-panel { background: #0e131d; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.84rem; color: #c9d6e8; overflow-x: auto; white-space: pre; }
+    .mono-panel .k { color: var(--accent); }
+    .mono-panel .v { color: var(--accent-2); }
+    .mono-panel .c { color: #6c7a93; }
+    .kv { display: grid; grid-template-columns: 160px 1fr; gap: 10px 18px; font-size: 0.94rem; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; color: var(--text); }
+    footer { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.86rem; }
+    @media (max-width: 600px) { header { flex-direction: column; align-items: flex-start; } .hero { padding-top: 40px; } .kv { grid-template-columns: 1fr; gap: 2px; } .kv dt { margin-top: 10px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/"><span class="dot" aria-hidden="true"></span><span>CCX Systems Lab</span></a>
+      <nav>
+        <a href="#focus">Research Focus</a>
+        <a href="#workflow">Evaluation Loop</a>
+        <a href="#profile">Profile</a>
+        <a href="mailto:ccx1@ccx123.com">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" style="margin-top: 0;">
+        <div class="badge">ccx123.com · Independent Engineering Lab</div>
+        <h1>Deterministic verification for autonomous software agents.</h1>
+        <p class="lead">
+          CCX Systems Lab is an independent, single-developer engineering studio operated by
+          <strong>Chuxuan Cheng</strong>. We focus on closing the gap between static code/binary inspection
+          and reproducible runtime verification in multi-step software engineering workflows.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a>
+          <a class="btn" href="https://github.com/asphyxiaccx" target="_blank" rel="noopener">GitHub (@asphyxiaccx)</a>
+          <a class="btn" href="https://github.com/asphyxiaccx/rea" target="_blank" rel="noopener">REA Workspace Fork</a>
+        </div>
+      </section>
+      <section id="focus">
+        <h2>Core Focus Areas</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">01 / Analysis</span>
+            <h3>Static-to-Runtime Verification</h3>
+            <p>Investigating agent workflows that inspect compiled apps, web bundles, and native binaries and cross-check inferred behavior against controlled runtime evidence. Public workspace fork: <a href="https://github.com/asphyxiaccx/rea" target="_blank" rel="noopener">asphyxiaccx/rea</a> (upstream: <a href="https://github.com/morluto/rea" target="_blank" rel="noopener">morluto/rea</a>).</p>
+          </article>
+          <article class="card">
+            <span class="tag">02 / Engineering</span>
+            <h3>Long-Horizon Code Automation</h3>
+            <p>Structuring reproducible build, diff, and regression loops so autonomous agents can iterate across multi-file repositories without losing state or silently breaking invariants.</p>
+          </article>
+          <article class="card">
+            <span class="tag">03 / Telemetry</span>
+            <h3>Failure Modes &amp; Safety Logs</h3>
+            <p>Documenting where current frontier models stall during multi-step debugging, capturing structured error traces, tool-call trajectories, and boundary cases for repeatable evaluation.</p>
+          </article>
+        </div>
+      </section>
+      <section id="workflow">
+        <h2>Verification Loop Overview</h2>
+        <div class="mono-panel" role="region" aria-label="Verification loop outline"><span class="c"># Target: reproducible evidence loop for autonomous engineering runs</span>
+<span class="k">01_intake</span>   -&gt; target artifact / repository + explicit invariant checklist
+<span class="k">02_analyze</span>  -&gt; static inspection, symbol/call-graph mapping, unknown ledger
+<span class="k">03_execute</span>  -&gt; sandboxed build, runtime trace, automated assertion suite
+<span class="k">04_verify</span>   -&gt; diff predicted behavior vs. observed output <span class="v">[pass | fail | unknown]</span>
+<span class="k">05_report</span>   -&gt; export structured failure telemetry &amp; edge-case reproduction notes</div>
+      </section>
+      <section id="profile">
+        <h2>Lab Information</h2>
+        <div class="card">
+          <dl class="kv">
+            <dt>Organization</dt><dd>CCX Systems Lab (Independent Developer Studio)</dd>
+            <dt>Operator</dt><dd>Chuxuan Cheng</dd>
+            <dt>Team Size</dt><dd>1 (solo researcher &amp; developer)</dd>
+            <dt>Primary Domain</dt><dd>ccx123.com</dd>
+            <dt>Contact Email</dt><dd><a href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a></dd>
+            <dt>GitHub</dt><dd><a href="https://github.com/asphyxiaccx" target="_blank" rel="noopener">https://github.com/asphyxiaccx</a></dd>
+            <dt>Public Repos</dt><dd><a href="https://github.com/asphyxiaccx/rea" target="_blank" rel="noopener">asphyxiaccx/rea</a> (fork of <code>morluto/rea</code>, MIT) · <a href="https://github.com/asphyxiaccx/ccx123.com" target="_blank" rel="noopener">asphyxiaccx/ccx123.com</a></dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>&copy; 2026 CCX Systems Lab · Independent Engineering Research</span>
+      <span>Operated by Chuxuan Cheng · <a href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a></span>
+    </footer>
+  </div>
+</body>
+</html>
