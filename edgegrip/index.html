@@ -6,64 +6,69 @@
 <title>EdgeGrip for Windows — Resize without hunting for the border</title>
 <meta name="description" content="Try 12dp outward window grips in your browser. Free for Windows 10 and 11. Pro adds Alt + right-drag resizing from inside a window.">
 <meta property="og:title" content="EdgeGrip · Easier window resizing for Windows">
-<meta property="og:image" content="https://ccx123.com/edgegrip/assets/screenshots/01_outward_grip.png?v=porcelain2">
+<meta property="og:image" content="https://ccx123.com/edgegrip/assets/screenshots/01_outward_grip.png?v=grip3">
 <meta property="og:url" content="https://ccx123.com/edgegrip/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ccx123.com/edgegrip/">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="desktop.css"><link rel="stylesheet" href="gallery.css"></head><body><header class="nav wrap"><a href="./" class="brand"><img src="assets/mark.svg" alt="">EdgeGrip</a>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="desktop.css?v=grip3"><link rel="stylesheet" href="gallery.css?v=grip3"></head><body><header class="nav wrap"><a href="./" class="brand"><img src="assets/mark.svg" alt="">EdgeGrip</a>
 <nav><a href="#features">Features</a><a href="#demo">Demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="btn black" href="#pricing">Get Pro　$9.99</a></header><main class="wrap">
 <section id="play">
 <div class="intro">
-<h1>Resize windows <span>with ease.</span></h1>
-<p>Grab a 12dp edge with Lite, or hold Alt and right-drag<br class="wide"> from inside the window with Pro.</p>
+<h1>Grab the edge. <span>Resize.</span></h1>
+<p>Drag just outside a window, or hold Alt and drag from inside with Pro.</p>
 <div class="actions"><a class="btn primary" href="#pricing"><i class="windows"></i> Get Lite free</a><a class="btn" href="#demo"><svg viewBox="0 0 20 20" width="17" fill="currentColor"><path d="M5 3Q5 1 7 2L18 9Q19 10 18 11L7 18Q5 19 5 17Z"/></svg>Watch 15s</a></div>
 <small>Windows 10 &amp; 11　 ·　 x64　 ·　 v1.0.1</small>
 </div>
 <div id="stage" class="wall">
 <div class="tools" role="group" aria-label="Compare window resizing">
-<button aria-pressed="false">Windows 11 <span>4px</span></button><button aria-pressed="true">EdgeGrip Lite <span>12dp</span></button><button aria-pressed="false">EdgeGrip Pro <span>Alt-drag</span></button>
+<button aria-pressed="false">Windows 11 <span>4px</span></button><button aria-pressed="true">EdgeGrip Lite <span>12dp</span></button><button aria-pressed="false">Pro <span>Alt + Drag</span></button>
 </div>
 <div id="arena" tabindex="0" role="group" aria-label="Window simulator. Arrow keys resize. Shift and arrows move. Escape cancels." aria-describedby="hint"><div class="editor" aria-hidden="true"></div></div>
 <div class="bar" aria-hidden="true"></div>
 </div>
-<div class="under"><span id="hint" aria-live="polite">Drag the blue handle or any corner.</span><output id="size"></output><button id="reset" aria-label="Reset demo">↺　Reset</button></div>
-</section>
-<section id="features"><h2>Small details. <span>A steadier grip.</span></h2>
-<div class="bento">
-<article class="edge"><div class="ruler"><div class="miniApp">─　　 □　　 ×<i></i></div><div class="measure">12dp</div><div class="inner">2dp</div></div><h3>More room on the outside</h3><p>Smart Hover adds 12dp around all eight edges and corners. Just 2dp extends inside at the right edge and top-right corner.</p></article>
-<article><div class="data"><svg viewBox="0 0 260 80"><path d="M0 46H78L91 14L107 72L121 34L132 46H260" fill="none" stroke="#2687ed" stroke-width="2"/></svg><b>~0.02<small> ms</small></b></div><h3>Scroll on the first frame</h3><p>Wheel input and right-clicks pass straight through. Anti-jitter keeps the grip steady.</p></article>
-<article><svg class="plot" viewBox="0 0 300 120"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#349aff" stop-opacity=".42"/><stop offset="1" stop-color="#349aff" stop-opacity=".03"/></linearGradient></defs><path d="M12 12V105H292" fill="none" stroke="#cbd6e4"/><path d="M12 18C162 18 121 98 292 98V104H12" fill="url(#area)"/><path d="M12 18C162 18 121 98 292 98" fill="none" stroke="#0879dc" stroke-width="3"/><circle cx="150" cy="63" r="7" fill="#0879dc" stroke="white" stroke-width="2"/></svg><h3>Edge Braking <small>PRO</small></h3><p>Slow down near a border for fine control. Fast flicks bypass braking.</p></article>
-<article><div class="monitors"><div class="wall">100%</div><div class="wall">150%</div></div><h3>Mixed DPI, in sync</h3><p>Per-Monitor V2 keeps grips in proportion as you move between displays.</p></article>
-<article><div class="data"><b>~18<small> MB</small></b></div><h3>Light at idle</h3><p>Native C# and Win32. No DLL injection, telemetry or account required.</p></article>
+<div class="under">
+<span id="hint" aria-live="polite">Hover just outside an edge, then drag.</span>
+<div id="swatches" role="group" aria-label="Preview the Windows accent color">
+<span>Windows accent</span>
+<button title="Blue #0078D4" aria-label="Blue" data-color="#0078D4" aria-pressed="true"></button>
+<button title="Purple #7B2C8E" aria-label="Purple" data-color="#7B2C8E" aria-pressed="false"></button>
+<button title="Teal #0E9F6E" aria-label="Teal" data-color="#0E9F6E" aria-pressed="false"></button>
+</div>
+<button id="reset" aria-label="Reset demo">↺ Reset</button>
 </div></section>
-<section id="demo"><div class="caption"><h2>See it in motion.</h2><span>00:15　/　Silent demo</span></div>
-<video id="movie" width="1280" height="720" muted loop playsinline controls preload="none" poster="assets/poster.webp" aria-label="Compare the default border with Lite and Pro"><source src="assets/demo-15s.mp4?v=porcelain2" type="video/mp4"></video><img hidden id="fallback" alt="EdgeGrip demonstration">
-</section><section id="screenshots"><h2>A closer look.</h2>
-<div class="gallery"><button><img src="assets/screenshots/01_outward_grip.png?v=porcelain2" loading="lazy" width="1280" height="720" alt="4px Windows border compared to a 12dp outward grip"><span class="line">Outward grips<span>01 ↗</span></span></button>
-<button><img src="assets/screenshots/02_alt_drag.png?v=porcelain2" loading="lazy" width="1280" height="720" alt="Pro 3 by 3 zones and the edge slowdown curve"><span class="line">Alt + right-drag<span>02 ↗</span></span></button>
-<button><img src="assets/screenshots/03_settings_en.png?v=porcelain2" loading="lazy" width="1280" height="720" alt="Illustrated English settings and system tray"><span class="line">Settings and tray<span>03 ↗</span></span></button>
-<button><img src="assets/screenshots/04_smartscreen_guide.png?v=porcelain2" loading="lazy" width="1280" height="720" alt="Verify SHA-256 and review SmartScreen before launch"><span class="line">First launch<span>04 ↗</span></span></button></div></section>
+<section id="features" aria-label="Two ways to resize">
+<article><div class="detail near" aria-hidden="true"><div class="sample"><div class="grip" hidden></div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoElEQVR4nO3UsQqDMBAG4N9UR7HFh3H3sfpuuvsaLXSy4i7clURxaBF6NdBC/2/IEHLJJZcEeJaVFZKigYUfb43ZmkhVFcjVFpj7MA1J+A18JCurMMuOBPp+mJMwSOa2aFTGeu10x9aWAPASn6ZnTPfOtPNYLtfb2yfhEFmo4LdKoMvi7nAylCDSJRQR09FHf4YisvMZ/sRHRERERET0jx7oU7WPtY2RKwAAAABJRU5ErkJggg==" alt=""></div></div>
+<h3>Hover outside the edge</h3><p>The grip follows your cursor and matches your Windows accent. It reaches only 2dp inside at the right edge and top-right corner.</p></article>
+<article><div class="detail insideDemo" aria-hidden="true"><div class="sample"><div class="grip" hidden></div><div class="keys"><kbd>Alt</kbd> + <kbd>Right-Drag</kbd></div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA1klEQVR4nO2UMQ6CQBBF/y5SGdYIXMDCeAQPQbTxGt6DA2hhxZnEQo2FdzBszRqMAYS1MODQzEu2mea//J0MIIMYUFnrveYkeKYJoDTcYEkkoLJ6+PV2N4ThkM3BYj4DchGSC6SnSzU1+QZOGBE5eNWfF6HST8pdIJGQQfzx504YlQLSTwibqDFIE03aTawxTBPTw9BNrL7vhNI0F9Ox7YTS76uZ/V/AshPFxaQVsDRBLwClj+nZ9Ckw+iXcmMe4S1g3AenuhJhsLfM98p6tGIZhGIYBIU9OP7S1eVe/fwAAAABJRU5ErkJggg==" alt=""></div></div>
+<h3>Hold Alt anywhere inside <small>PRO</small></h3><p>Right-drag to resize. Left-drag to move. Prefer one hand? Use a mouse side button instead.</p></article></section>
+<section id="demo"><div class="caption"><h2>See it in 15 seconds.</h2><span>Silent demo</span></div>
+<video id="movie" width="1280" height="720" muted loop playsinline controls preload="none" poster="assets/poster.webp?v=grip3" aria-label="Compare the default border with Lite and Pro"><source src="assets/demo-15s.mp4?v=grip3" type="video/mp4"></video><img hidden id="fallback" alt="EdgeGrip demonstration">
+</section><section id="screenshots"><h2>In detail.</h2>
+<div class="gallery"><button><img src="assets/screenshots/01_outward_grip.png?v=grip3" loading="lazy" width="1280" height="720" alt="4px Windows border compared to a 12dp outward grip"><span class="line">Outward grips<span>01 ↗</span></span></button>
+<button><img src="assets/screenshots/02_alt_drag.png?v=grip3" loading="lazy" width="1280" height="720" alt="Resize from inside a window with Alt and right-drag"><span class="line">Alt + right-drag<span>02 ↗</span></span></button>
+<button><img src="assets/screenshots/03_settings_en.png?v=grip3" loading="lazy" width="1280" height="720" alt="Illustrated English settings and system tray"><span class="line">Settings and tray<span>03 ↗</span></span></button>
+<button><img src="assets/screenshots/04_smartscreen_guide.png?v=grip3" loading="lazy" width="1280" height="720" alt="Verify SHA-256 and review SmartScreen before launch"><span class="line">First launch<span>04 ↗</span></span></button></div></section>
 <dialog id="viewer" aria-label="Enlarged screenshot"><button class="btn" id="dismiss">Close ×</button><img alt=""></dialog>
 <section id="pricing"><h2>Start free. Upgrade once.</h2>
 <div class="plans"><article class="plan">
 <div class="line"><h3>EdgeGrip Lite</h3><span>FREE FOREVER</span></div>
 <div class="price">$0 <small>/ no account needed</small></div><p>Portable ZIP with the .NET 10 runtime.</p>
-<ul><li>12dp outward Smart Hover grips</li><li>2dp right-edge and top-right protection</li><li>Anti-jitter lock and first-frame wheel and right-click passthrough</li><li>Per-Monitor V2 scaling across mixed-DPI displays</li><li>Automatic silence in fullscreen games, RDP and Parsec</li><li>English and Simplified Chinese · <kbd>Ctrl+Alt+Shift+E</kbd> to pause or resume</li></ul>
+<ul><li>12dp outward grip with anti-jitter</li><li>First-frame wheel and right-click passthrough</li><li>Per-Monitor V2 scaling</li><li>Auto-pause for fullscreen games, RDP and Parsec</li><li>English and Simplified Chinese</li></ul>
 <a class="btn" href="mailto:ccx1@ccx123.com?subject=EdgeGrip%20Lite%20v1.0.1%20Portable%20Request">Request free Lite by email ↗</a>
 </article>
 <article class="plan">
 <div class="line"><h3>EdgeGrip Pro</h3><span>EARLY BIRD</span></div>
 <div class="price">$9.99 <small>/ one-time · $12.99 standard</small></div><p>All v1.x updates. No subscription.</p>
-<ul><li>Everything in Lite</li><li>3×3 resize zones and move from anywhere with Alt, Win, Ctrl+Alt or a mouse side button (X1/X2)</li><li>Edge Braking with 0%–70% slowdown and automatic fast-flick bypass</li><li>Always-on, faint corner guides</li><li>App blocklist and allowlist, plus one-click restart as administrator</li><li>14-day, no-questions-asked <a class="link" href="refund.html">refund</a></li></ul>
+<ul><li>Everything in Lite</li><li>Resize or move from anywhere inside a window</li><li>Alt, Win, Ctrl+Alt or X1/X2 shortcuts</li><li>Edge Braking (0–70%) with fast-flick bypass</li><li>Corner guides, app rules and admin restart</li><li>14-day, no-questions-asked <a class="link" href="refund.html">refund</a></li></ul>
 <a class="btn primary" href="mailto:ccx1@ccx123.com?subject=EdgeGrip%20Pro%20Early%20Access">Request Pro by email · $9.99 ↗</a>
 </article></div></section>
 <section id="verify"><h2>Check your copy.</h2>
 <div class="panel"><div class="trust"><div><h3>Before the first launch</h3>
-<p>Extract the ZIP and open PowerShell in its folder. Compare the result with the <b>EdgeGrip.exe</b> entry for your edition. To verify the ZIP itself, use its path instead.</p>
+<p>Extract the ZIP. Run this in PowerShell in the extracted folder and compare with your edition’s <b>EdgeGrip.exe</b> hash.</p>
 <pre>Get-FileHash -Algorithm SHA256 .\EdgeGrip.exe</pre>
 <p>A match confirms file integrity only. If a hash differs, stop and <a class="link" href="mailto:ccx1@ccx123.com">contact support</a>.</p></div>
-<div><button class="zoom"><img loading="lazy" src="assets/screenshots/04_smartscreen_guide.png?v=porcelain2" alt="SmartScreen illustration. More info, then Run anyway if available."></button>
+<div><button class="zoom"><img loading="lazy" src="assets/screenshots/04_smartscreen_guide.png?v=grip3" alt="SmartScreen illustration. More info, then Run anyway if available."></button>
 <p>Unsigned builds may trigger SmartScreen. Only continue if you trust the source and the hashes match.</p></div></div>
 <p class="vt">VirusTotal　·　Report pending</p><details><summary>v1.0.1 · SHA-256 checksums</summary><div id="hashes"><div>EdgeGrip-Lite-v1.0.1-win-x64-portable.zip<br><code>2744B905F3A501F594AE9636A8AB791ECFF0DF29156A5D59F6822EDAE89502D0</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-portable.zip">Copy</button></div>
 <div>EdgeGrip-Lite-v1.0.1-win-x64-portable.zip/EdgeGrip.exe<br><code>1274D4429FF36EF47838CC100620D9DDA99C09E0EAAD2C210D6B441F21E1EF88</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-portable.zip/EdgeGrip.exe">Copy</button></div>
@@ -72,12 +77,11 @@
 <div>EdgeGrip-Lite-v1.0.1-win-x64-fd.zip<br><code>DC31B159C75B4BABD2C51CE2FAE6578678FC163818FB549A8A76312BDC58536D</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-fd.zip">Copy</button></div>
 <div>EdgeGrip-Lite-v1.0.1-win-x64-fd.zip/EdgeGrip.exe<br><code>48B698180FA1CFB9B96DDF3F85892140C7562CA2CD8F1A9B1881FE012D5E19BD</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-fd.zip/EdgeGrip.exe">Copy</button></div></div></details>
 </div></section>
-<section id="faq"><h2>Common questions</h2>
-<details><summary>How close is the playground to Windows?</summary><p>It simulates a 4px border and maps 12dp to 12 browser pixels. Actual hit areas depend on your app and display scaling. Select Pro to try the grid with a finger or right-drag. In the app, use Alt + right-drag to resize and Alt + left-drag to move.</p></details>
-<details><summary>Does EdgeGrip change Windows or send data?</summary><p>EdgeGrip runs 100% offline, with no telemetry, DLL injection or registry changes. It uses native C# / .NET 10 and Win32 overlays. Exit the tray app and remove the portable folder to uninstall.</p></details>
-<details><summary>Will it get in the way of games or remote desktops?</summary><p>EdgeGrip automatically goes quiet in fullscreen games and RDP or Parsec sessions. Press Ctrl+Alt+Shift+E to pause or resume manually.</p></details>
-<details><summary>How do I get support or a refund?</summary><p>Email <a class="link" href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a> with your order number or purchase email within 14 calendar days of purchase for a full Pro refund. No explanation required.</p></details>
+<section id="faq"><h2>FAQ</h2>
+<details><summary>What does the demo show?</summary><p>It simulates a 4px Windows border at 1 CSS pixel per dp. In Pro mode, drag with a mouse or touch to try resizing without Alt. On Windows, use your chosen shortcut.</p></details>
+<details><summary>Does it work offline?</summary><p>Yes. No telemetry or account. Press Ctrl+Alt+Shift+E to pause or resume.</p></details>
+<details><summary>How do I get a refund?</summary><p>Email ccx1@ccx123.com with your order number or purchase email within 14 calendar days.</p></details>
 </section></main>
-<footer class="wrap"><a href="/">© 2026 CCX Systems Lab / Chuxuan Cheng</a>
+<footer class="wrap"><span>© 2026 CCX Systems Lab / Chuxuan Cheng</span>
 <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund policy</a><a href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a></nav></footer>
-<script src="desktop.js"></script><script src="app.js"></script></body></html>
+<script src="desktop.js?v=grip3"></script><script src="app.js?v=grip3"></script></body></html>
