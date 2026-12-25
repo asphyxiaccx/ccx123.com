@@ -1,394 +1,357 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EdgeGrip — Effortless Outward Window Resize Handles for Windows 10/11</title>
-  <meta name="description" content="Stop missing Windows 11's invisible 4px window borders. Native C#/.NET 10 utility (~18 MB RAM, zero DLL injection) with 12dp outward grips, scrollbar/Close protection, and Alt+Right-Drag anywhere." />
-  <meta property="og:title" content="EdgeGrip — Stop Fighting Windows 11's 4px Window Borders" />
-  <meta property="og:description" content="Native C# outward window resize handles + Alt-drag anywhere for Windows 10/11. Free Lite edition; Pro $9.99 one-time." />
-  <meta property="og:image" content="https://ccx123.com/edgegrip/assets/cover-630x500.png" />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070b14;
-      --surface: #0f1626;
-      --surface-2: #151f35;
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #edf4ff;
-      --muted: #98a8c0;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --warn: #fbbf24;
-      --radius: 16px;
-      --max: 1060px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(920px 480px at 80% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
-        radial-gradient(760px 400px at 10% 8%, rgba(52, 211, 153, 0.10), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 28px 24px 80px; }
-
-    header {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding-bottom: 22px; border-bottom: 1px solid var(--border);
-    }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; }
-    .brand:hover { text-decoration: none; }
-    nav { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; flex-wrap: wrap; }
-    nav a { color: var(--muted); font-weight: 500; }
-    nav a:hover { color: var(--text); text-decoration: none; }
-
-    .hero { padding: 56px 0 36px; text-align: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.34);
-      color: #bae6fd; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 500;
-      margin-bottom: 20px;
-    }
-    h1 {
-      margin: 0 auto 18px; max-width: 18ch;
-      font-size: clamp(2.15rem, 4.8vw, 3.45rem);
-      line-height: 1.1; letter-spacing: -0.035em; font-weight: 800;
-    }
-    h1 span { color: var(--accent); }
-    .lead {
-      margin: 0 auto 28px; max-width: 62ch;
-      color: var(--muted); font-size: 1.08rem;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 16px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 0.98rem;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { border-color: rgba(56, 189, 248, 0.6); background: var(--surface-2); text-decoration: none; transform: translateY(-1px); }
-    .btn.primary {
-      background: linear-gradient(135deg, #0ea5e9, #10b981);
-      color: #04111a; border-color: transparent; font-weight: 700;
-      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.25);
-    }
-    .btn.primary:hover { filter: brightness(1.07); }
-    .sub-meta { font-size: 0.85rem; color: var(--muted); }
-
-    .demo-frame {
-      margin: 34px auto 0; max-width: 920px;
-      border-radius: 18px; overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      background: #0b1120;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-    }
-    .demo-frame video, .demo-frame img { display: block; width: 100%; height: auto; }
-
-    .stats {
-      margin: 34px auto 0; max-width: 920px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-    }
-    .stat {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px 14px; text-align: center;
-    }
-    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); font-weight: 800; }
-    .stat span { font-size: 0.82rem; color: var(--muted); }
-
-    section { margin-top: 72px; }
-    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 30px; }
-    .sec-tag { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-    h2 { margin: 8px 0 10px; font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -0.025em; font-weight: 800; }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 0.98rem; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .card {
-      background: linear-gradient(180deg, rgba(21, 31, 53, 0.78), rgba(15, 22, 38, 0.95));
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-
-    .shot-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
-    .shot-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.45);
-    }
-    .shot-card img { display: block; width: 100%; height: auto; }
-    .shot-cap { padding: 14px 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .shot-cap strong { color: var(--text); }
-
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; max-width: 840px; margin: 0 auto; }
-    .plan {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .plan.pro {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: linear-gradient(180deg, rgba(14, 165, 233, 0.11), var(--surface) 45%);
-      box-shadow: 0 22px 54px rgba(14, 165, 233, 0.14);
-    }
-    .plan-badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-      background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4);
-      margin-bottom: 12px; width: fit-content;
-    }
-    .price-line { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 6px; }
-    .price-num { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; }
-    .price-old { font-size: 1.05rem; color: var(--muted); text-decoration: line-through; }
-    .price-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
-    .plan ul { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.93rem; color: #d5e2f5; }
-    .plan li::before { content: "✓ "; color: var(--accent-2); font-weight: 700; margin-right: 4px; }
-    .plan .btn { width: 100%; }
-
-    .verify-box {
-      background: #0b1120; border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 24px 26px;
-    }
-    .verify-box h3 { margin: 0 0 10px; color: #fde68a; font-size: 1.08rem; }
-    .hash-pre {
-      background: #060911; border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px 16px; overflow-x: auto; font-size: 0.78rem; color: #bae6fd; line-height: 1.7;
-      margin: 14px 0;
-    }
-
-    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-
-    footer {
-      margin-top: 76px; padding-top: 26px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-      font-size: 0.87rem; color: var(--muted);
-    }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .foot-links a { color: var(--muted); }
-    .foot-links a:hover { color: var(--text); }
-
-    @media (max-width: 720px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      header { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeGrip for Windows — Resize without hunting for the border</title>
+<meta name="description" content="Try 12dp outward window grips in your browser. Free for Windows 10 and 11. Pro adds Alt + right-drag resizing from inside a window.">
+<meta property="og:title" content="EdgeGrip · Easier window resizing for Windows">
+<meta property="og:image" content="https://ccx123.com/edgegrip/assets/screenshots/01_outward_grip.png?v=101b">
+<meta property="og:url" content="https://ccx123.com/edgegrip/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ccx123.com/edgegrip/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23101315'/%3E%3Cpath d='M6 20V6H20M34 20V34H20M12 28L28 12' fill='none' stroke='%2364f6e0' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--a:#64f6e0;--ink:#101315;--muted:#afbabf;--mono:Consolas,monospace;color-scheme:dark}
+body{margin:0;font-family:"Segoe UI Variable","Segoe UI",sans-serif;background:#101315;color:#f7f8f8}
+.mark{display:inline-block;width:1.35em;height:1.35em;vertical-align:middle;flex:none}
+.brand{display:flex;align-items:center;gap:.35em;font-weight:650;letter-spacing:-.04em}
+.desk{position:relative;background:radial-gradient(ellipse at 53% 26%,#3b494f88,transparent 62%),radial-gradient(#bccad129 .85px,transparent 1.1px) center / 18px 18px,linear-gradient(120deg,#1e252a,#12171b);isolation:isolate}
+.win{position:absolute;--bar:38px;--rail:13px;--grip:12px;border-radius:10px;background:#1e2327;box-shadow:0 26px 48px -12px #000a,0 5px 12px #0005,inset 0 1px 0 #ffffff38,0 0 0 1px #0009}
+.chrome{display:flex;height:var(--bar);align-items:center;font:400 calc(var(--bar)*.34) "Segoe UI";padding-left:calc(var(--bar)*.38);background:linear-gradient(105deg,#42494fc4,#ffffff05);border-radius:10px 10px 0 0}
+.chrome span{flex:1;display:flex;gap:.65em;align-items:center;white-space:nowrap}
+.chrome span:before{content:"";width:1.05em;height:.88em;border:1px solid #a7b6c4;border-radius:2px;background:linear-gradient(135deg,transparent 50%,#95d3f4 51%)}
+.chrome i{width:calc(var(--bar)*1.13);text-align:center;font-style:normal;font-size:1.2em;line-height:var(--bar)}
+.chrome i:last-child{border-radius:0 10px 0 0}
+.art{position:absolute;inset:var(--bar) var(--rail) 0 0;overflow:hidden;border-radius:0 0 0 10px;background:#252b30}
+.art svg{width:100%;height:100%;display:block}
+.thumb{position:absolute;top:calc(var(--bar) + 9%);right:calc(var(--rail)*.28);width:calc(var(--rail)*.44);border-radius:8px;background:#abb2ba;height:28%}
+.aura{pointer-events:none;position:absolute;inset:calc(-1 * var(--grip));border:1px solid #73ffed80;border-radius:calc(10px + var(--grip));box-shadow:inset 0 0 0 var(--grip) #5effe621,0 0 32px #45ffef1c}
+.aura b{position:absolute;width:14%;max-width:50px;height:20%;max-height:50px;border:solid var(--a);border-width:3px 0 0 3px;border-radius:16px 0 0;filter:drop-shadow(0 0 5px #35ffe9)}
+.aura b:nth-child(2){right:0;transform:rotateY(180deg)}.aura b:nth-child(3){bottom:0;transform:rotateX(180deg)}.aura b:last-child{bottom:0;right:0;transform:rotate(180deg)}
+.beam{position:absolute;right:calc(-1 * var(--grip));top:12%;height:76%;width:var(--grip);background:linear-gradient(90deg,#69ffdc38,#62ffe8b0);border-right:3px solid #affff5;box-shadow:4px 0 25px #38f9e780;border-radius:5px}
+.nine{position:absolute;inset:0;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);background:#0b1218a1;backdrop-filter:blur(3px)}
+.nine div{display:grid;place-items:center;box-shadow:inset 0 0 0 .6px #ffffff70;color:white}
+.nine .sel{background:#5bfde635;box-shadow:inset 0 0 0 2px var(--a);color:var(--a)}
+.nine svg{width:1.25em;height:1.25em}
+</style>
+<script>
+const mark='<svg class="mark" viewBox="0 0 40 40" fill="none"><path d="M4 21V9Q4 4 9 4H21M36 19V31Q36 36 31 36H19" stroke="#65f6df" stroke-width="4.2"/><path d="M12 27L28 11M17 11H28V22M12 16V27H23" stroke="currentColor" stroke-width="3.6"/></svg>';
+const logo='<div class="brand">'+mark+'EdgeGrip</div>';
+function landscape(id){
+ let layers='',defs='',sun='';
+ const waves=['M-20 202Q134 127 249 192T507 178T824 117','M-20 154C172 122 181 265 396 230S626 85 824 162','M-20 277C166 266 186 155 361 210S611 362 824 225','M-20 218C179 140 224 386 501 273S710 201 824 212','M-20 322C217 400 223 223 428 297S638 457 824 310','M-20 406C215 282 208 465 485 361S663 300 824 326'];
+ waves.forEach((d,i)=>{
+ const key=id+i,colors=[['#b47758','#473b3b'],['#e5a16e','#5d4140'],['#a35a3b','#332932'],['#ef9859','#4e3028'],['#633d39','#1d212a'],['#433338','#111922']][i];
+ defs+='<linearGradient id="'+key+'" x2="0.25" y2="0.65"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient>';
+ layers+='<path d="'+d+'V520H-20Z" fill="url(#'+key+')"/>';
+ for(let j=0;j<35;j++)layers+='<path transform="translate(0 '+(j*j*.118+2*j)+')" d="'+d+'" fill="none" stroke="'+(i>3?'#d7a389':'#ffcd91')+'" opacity="'+(.55/(1+.32*j))+'" stroke-width="1.4"/>';
+ });
+ for(let k=0;k<32;k++)sun+='<circle cx="'+(k*233%790)+'" cy="'+(k*97%140)+'" r="'+(k%3*.45+.35)+'" fill="#ffe1b5" opacity=".65"/>';
+ return '<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="'+id+'sky" cx=".62" cy=".47" r=".69"><stop stop-color="#ffca8d"/><stop offset=".42" stop-color="#aa6352"/><stop offset=".8" stop-color="#533d42"/><stop offset="1" stop-color="#252b38"/></radialGradient>'+defs+'</defs><rect width="800" height="450" fill="url(#'+id+'sky)"/>'+sun+'<circle cx="492" cy="160" r="69" fill="#ffe5ae"/>'+layers+'</svg>'
+}
+const arrow=(i)=>'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">'+(i===4?'<path d="M3 18h30M18 3v30M8 13l-5 5 5 5M28 13l5 5-5 5M13 8l5-5 5 5M13 28l5 5 5-5"/>':'<path transform="rotate('+[225,270,315,180,0,0,135,90,45][i]+' 18 18)" d="M5 18H31M21 8L31 18 21 28"/>')+'</svg>';
+const grid=()=>'<div class="nine">'+Array.from({length:9},(_,i)=>'<div class="'+(i===8?'sel':'')+'">'+arrow(i)+'</div>').join('')+'</div>';
+function app(id,mode){return '<div class="win '+mode+'" id="'+id+'"><div class="chrome"><span>Dunes.png</span><i>−</i><i>□</i><i>×</i></div><div class="art">'+landscape(id)+'</div><div class="thumb"></div><div class="aura"><b></b><b></b><b></b><b></b></div><div class="beam"></div>'+grid()+'</div>'}
+</script>
+<style>.win:not(.lite) .aura,.win:not(.lite) .beam,.win:not(.pro) .nine{display:none}</style><style>
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{background:radial-gradient(ellipse 880px 600px at 72% 285px,#1a272c,transparent),#0e1113;color:#f4f6f7;line-height:1.55}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0}
+button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.wrap{width:min(1180px,91%);margin:auto}
+header,nav,footer,.actions,.status,.tools,.line{display:flex;align-items:center;gap:22px}
+header,footer,.status,.line{justify-content:space-between}
+header{height:84px;border-bottom:1px solid #ffffff15}
+.brand{font-size:24px}nav,footer{font-size:14px;color:#bdc7cd}
+nav a:hover,footer a:hover,summary:hover,.link,.hint b{color:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;font-size:15px;font-weight:600;background:linear-gradient(#ffffff0f,#ffffff03),#202629;border-radius:10px;border:1px solid #ffffff21;box-shadow:inset 0 1px 0 #ffffff13,0 3px 6px #0003;color:white;transition:.2s}
+.primary{color:#072721;background:linear-gradient(#87ffe9,#54e5cd);border-color:#affff1a6;box-shadow:0 3px 16px #5bffe015,inset 0 1px #ffffff73}
+.btn:hover{filter:brightness(1.11);transform:translateY(-1px)}
+header .btn{padding:8px 17px;font-size:14px}
+.hero{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:4%;padding:74px 0 76px}
+.kicker,.micro{font:13px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--a)}
+.kicker{display:flex;align-items:center;gap:11px}.kicker:before{content:"";height:1px;width:25px;background:currentColor}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;font-weight:620;letter-spacing:-.048em;text-wrap:balance}
+h1{font-size:clamp(49px,5.25vw,70px);margin:24px 0}h1 span{color:var(--a)}
+p,li{color:#b5c0c6}p{font-size:17px;line-height:1.62}
+.intro p{max-width:445px;font-size:18px}.actions{margin:32px 0 16px;gap:12px;flex-wrap:wrap}
+.small{font-size:14px;color:#a2afb6}
+.shell,.plan,.panel{background:linear-gradient(135deg,#ffffff08,transparent),#151a1d;border:1px solid #ffffff21;box-shadow:inset 0 1px #ffffff0b;border-radius:20px}
+.shell{min-width:0;padding:8px;box-shadow:0 30px 75px -20px #0009,inset 0 1px #ffffff1a;background:linear-gradient(110deg,#ffffff09,transparent),#1b2226}
+.tools{gap:4px;padding:0 0 8px;display:grid;grid-template-columns:repeat(3,1fr)}
+.tools button{border-radius:12px;font-size:15px;font-weight:600;padding:9px 2px;line-height:1.35;border:1px solid transparent}
+.tools span{display:block;font:12px/1.7 var(--mono);color:#b1bec5}
+.tools button:hover{background:#ffffff09}
+.tools [aria-pressed=true]{background:linear-gradient(#39484a,#273538);border-color:#80ffe341;color:var(--a);box-shadow:0 2px 5px #0002,inset 0 1px #ffffff1f}
+.tools [aria-pressed=true] span{color:#dbfef8}
+#arena{height:clamp(319px,28vw,375px);border-radius:13px;box-shadow:inset 0 1px 9px #0007,inset 0 0 0 1px #ffffff10;user-select:none;touch-action:none;overflow:hidden;font-size:24px}
+#arena *{pointer-events:none}
+#arena .aura,#arena .beam{transition:opacity .15s}
+#arena .lite.dim .aura{opacity:.36}#arena .lite.dim .beam{opacity:.08}
+#arena .lit{background:#fb765b}
+#arena .thin:after{content:"";position:absolute;inset:-4px;border:4px solid #f9ab8777;border-radius:14px}
+#arena .beam{transform-origin:center}
+#arena .guide{position:absolute;top:50%;right:-6px;transform:translate(50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--a);box-shadow:0 4px 18px #0005;background:#153631de;border-radius:50%}
+.guide svg{width:27px}
+.status{padding:12px 10px 6px;gap:8px;font-size:13px;color:#ccdadf}
+#size{font:13px var(--mono);color:var(--a);white-space:nowrap}
+#reset{color:#e5eef1;background:#ffffff0b;border:1px solid #ffffff17;border-radius:8px;padding:5px 10px}
+#reset:hover{background:#ffffff1c}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #ffffff19;padding:29px 0}
+.metrics div{border-left:1px solid #ffffff18;padding-left:18%}.metrics div:first-child{padding-left:0;border:none}
+.metrics b{display:block;font:500 28px var(--mono);letter-spacing:-.04em}.metrics span{font-size:14px;color:var(--muted)}
+section:not(.hero){margin-top:108px}h2{font-size:clamp(36px,4vw,52px);margin:16px 0 34px}h3{font-size:27px;letter-spacing:-.03em}
+.split{display:grid;grid-template-columns:1fr 1.55fr;align-items:center;gap:6%}.split p+p{margin-top:16px}
+video,#fallback,.gallery img,dialog img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #ffffff20}
+[hidden]{display:none!important}
+.gallery,.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.gallery button{text-align:left;min-width:0}.gallery img{transition:.25s}.gallery button:hover img{border-color:var(--a);transform:translateY(-3px)}
+.gallery .line{padding:11px 2px;color:#e0e7eb;font-weight:500}.line span{font:14px var(--mono);color:var(--a)}
+dialog{border:none;background:none;width:min(96vw,1280px);max-width:none;padding:0}dialog::backdrop{background:#050709e8;backdrop-filter:blur(8px)}dialog button{float:right;margin-bottom:10px}dialog img{max-height:80vh;object-fit:contain}
+.plan,.panel{padding:clamp(24px,3vw,42px)}
+.plan{display:flex;flex-direction:column}.plan:last-child{background:linear-gradient(145deg,#203230,#151c1d 70%);border-color:#60f4dd50}
+.price{font-size:47px;letter-spacing:-.05em;font-weight:600;margin-top:15px}
+.price small{font:15px "Segoe UI";letter-spacing:0;color:#c2cecf}
+ul{padding:21px 0 0;margin:25px 0 30px;border-top:1px solid #ffffff1c;list-style:none}
+li{margin-bottom:12px;position:relative;padding-left:25px}li:before{content:"✓";position:absolute;left:0;color:var(--a)}
+.plan .btn{margin-top:auto}
+.panel p{max-width:850px}
+code,pre,kbd{font-family:var(--mono);overflow-wrap:anywhere}
+pre{padding:18px;background:#090e10;color:#a2fff0;white-space:pre-wrap;font-size:15px;border-radius:10px}
+details{border-top:1px solid #ffffff1e;padding:19px 0}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+summary:after{content:"+";color:var(--a);font:23px var(--mono)}details[open] summary:after{content:"−"}details p{margin:12px 0;max-width:800px}
+#hashes{display:grid;gap:14px;margin-top:20px}#hashes code{font-size:15px;color:#e9f4f3}#hashes div{overflow-wrap:anywhere;color:#a9b7be;font:14px/1.65 var(--mono)}
+#hashes button{color:var(--a);margin-left:12px;text-decoration:underline}
+footer{margin-top:96px;padding:32px 0 50px;border-top:1px solid #ffffff1c;flex-wrap:wrap}footer nav{flex-wrap:wrap}
+@media(max-width:1000px){
+.hero{grid-template-columns:1fr;gap:38px;padding:46px 0}.intro p{max-width:610px}.shell{width:100%}h1{font-size:clamp(46px,8vw,68px)}#arena{height:360px}.split{grid-template-columns:1fr;gap:24px}.metrics div{padding-left:10%}.metrics b{font-size:23px}.metrics span{font-size:13px}}
+@media(max-width:720px){
+header{height:64px}header nav{display:none}.brand{font-size:21px}
+.hero{padding-top:31px;gap:24px}h1{margin:15px 0 18px;font-size:clamp(38px,10.6vw,56px)}
+.kicker,.micro{font-size:11px}.intro p,p,li{font-size:16px}.actions{margin:21px 0 10px;gap:8px}.btn{padding:12px 15px;font-size:14px}
+.small{font-size:13px}.shell{padding:5px;border-radius:16px}.tools{padding-bottom:5px;gap:1px}.tools button{font-size:13px}.tools span{font-size:10px}
+#arena{height:259px;font-size:18px}.chrome{--bar:30px}.win{--bar:30px;--rail:11px}
+.status{padding:9px 5px 5px;font-size:12px;min-height:57px}#size{font-size:11px}#reset{padding:6px 8px;white-space:nowrap}
+.metrics,.plans,.gallery{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;row-gap:20px}.metrics div:nth-child(odd){padding-left:0;border:0}
+section:not(.hero){margin-top:64px}h2{margin:11px 0 24px}h3{font-size:23px}summary{font-size:17px}.plan,.panel{padding:20px}.gallery{gap:12px}footer{margin-top:56px}footer nav{gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/edgegrip/">
-        <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
-          <rect x="17" y="17" width="30" height="30" rx="6" fill="none" stroke="#e2f2ff" stroke-width="3.4"/>
-          <g stroke="#38bdf8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <path d="M 8 22 L 8 10 Q 8 8 10 8 L 22 8"/>
-            <path d="M 42 8 L 54 8 Q 56 8 56 10 L 56 22"/>
-            <path d="M 56 42 L 56 54 Q 56 56 54 56 L 42 56"/>
-            <path d="M 22 56 L 10 56 Q 8 56 8 54 L 8 42"/>
-          </g>
-        </svg>
-        <span>EdgeGrip</span>
-      </a>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#verify">SmartScreen &amp; SHA-256</a>
-        <a href="/">CCX Systems Lab</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero" style="margin-top:0;">
-        <div class="pill">v1.0.1 · Windows 10/11 x64 · Native C# / .NET 10</div>
-        <h1>Stop Fighting Windows 11's <span>4px</span> Window Borders.</h1>
-        <p class="lead">
-          Modern borderless apps (Chrome, VS Code, Discord, Electron) leave an invisible 4–6px resize strip sandwiched right against the scrollbar and Close (<code>×</code>) button.
-          <strong>EdgeGrip</strong> adds 12dp outward resize handles and <code>Alt+Right-Drag</code> anywhere — in ~18 MB RAM with zero DLL injection.
-        </p>
-        <div class="cta-row">
-          <a class="btn primary" href="#pricing">Get EdgeGrip Pro — $9.99 One-Time</a>
-          <a class="btn" href="#pricing">Download Free Lite</a>
-        </div>
-        <div class="sub-meta">100% Offline &amp; Portable · No Subscriptions · 14-Day No-Questions-Asked Refund</div>
-
-        <div class="demo-frame">
-          <video autoplay loop muted playsinline poster="./assets/screenshots/01_outward_grip.png">
-            <source src="./assets/demo-15s.mp4" type="video/mp4" />
-            <img src="./assets/demo-15s.gif" alt="EdgeGrip 15-second demo showing outward grips and Alt+Right-Drag resizing" />
-          </video>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><strong>~18 MB</strong><span>Idle RAM Footprint</span></div>
-          <div class="stat"><strong>0.02 ms</strong><span>Click &amp; Scroll Passthrough</span></div>
-          <div class="stat"><strong>0%</strong><span>Telemetry / DLL Injection</span></div>
-          <div class="stat"><strong>78+</strong><span>Automated Core &amp; UI Tests</span></div>
-        </div>
-      </section>
-
-      <section id="features">
-        <div class="sec-head">
-          <div class="sec-tag">Engineered for Precision</div>
-          <h2>Built like a native Win32 system component, not another heavy wrapper.</h2>
-          <p>Every geometric boundary, DPI scale transition, and mouse hook fast-path is covered by deterministic automated tests.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <h3>12dp Outward Grip Zones</h3>
-            <p>Expands the grab hitbox <em>outside</em> the window edge while clamping inward to just 2dp on the right and top-right — protecting scrollbars and the Close (<code>×</code>) button.</p>
-          </article>
-          <article class="card">
-            <h3>Anti-Jitter Hysteresis</h3>
-            <p>Small pointer tremors won't drop your grab mid-aim, while fast mouse swipes (&gt;900 dp/s) pass straight through without sticky overlays.</p>
-          </article>
-          <article class="card">
-            <h3>First-Frame Passthrough</h3>
-            <p>Scroll or right-click directly over a grip and the layered overlay hides synchronously in ~0.02 ms so your very first input lands natively on the underlying app.</p>
-          </article>
-          <article class="card">
-            <h3>Alt / Side-Button Anywhere (Pro)</h3>
-            <p>Hold <code>Alt</code>, <code>Win</code>, <code>Ctrl+Alt</code>, or Mouse X1/X2 anywhere inside a window to resize by 3×3 zone or move windows without hunting for any border.</p>
-          </article>
-          <article class="card">
-            <h3>Magnetic Edge Braking (Pro)</h3>
-            <p>Gently dampens pointer velocity near edges so you land on the handle effortlessly — automatically bypassed on fast flicks.</p>
-          </article>
-          <article class="card">
-            <h3>Per-Monitor V2 DPI &amp; Safe Boundaries</h3>
-            <p>Handles mixed 100%/150%/175% displays, respects taskbars and sidebars, auto-silences in fullscreen games and RDP/Parsec, and never modifies Windows registry settings.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="screenshots">
-        <div class="sec-head">
-          <div class="sec-tag">Visual Walkthrough</div>
-          <h2>See how EdgeGrip feels in daily Windows 11 workflows.</h2>
-        </div>
-        <div class="shot-grid">
-          <figure class="shot-card" style="margin:0;">
-            <img src="./assets/screenshots/01_outward_grip.png" alt="Default Windows 11 4px border vs EdgeGrip 12dp outward grip" loading="lazy" />
-            <figcaption class="shot-cap"><strong>Outward Grip vs. Default 4px Border</strong><span>Never hijack scrollbars or misclick ×</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="margin:0;">
-            <img src="./assets/screenshots/02_alt_drag.png" alt="EdgeGrip Pro 3x3 smart zone Alt+Right-Drag anywhere resizing" loading="lazy" />
-            <figcaption class="shot-cap"><strong>Pro: 3×3 Anywhere Modifier Drag &amp; Edge Braking</strong><span>Resize or move from inside any window</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="margin:0;">
-            <img src="./assets/screenshots/03_settings_en.png" alt="EdgeGrip bilingual WinForms settings window and system tray menu" loading="lazy" />
-            <figcaption class="shot-cap"><strong>Live Settings &amp; Unobtrusive System Tray</strong><span>English &amp; Simplified Chinese, instant apply</span></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="pricing">
-        <div class="sec-head">
-          <div class="sec-tag">Simple One-Time Pricing</div>
-          <h2>Try Lite free forever. Upgrade once if Pro saves your wrists.</h2>
-          <p>No accounts, no recurring subscriptions, no DRM lock-in. Portable ZIP runs straight from any folder.</p>
-        </div>
-        <div class="pricing-grid">
-          <div class="plan">
-            <div>
-              <div class="plan-badge" style="background:rgba(148,163,184,0.14);color:#cbd5e1;border-color:rgba(148,163,184,0.3);">Free Forever</div>
-              <h3 style="margin:0;font-size:1.35rem;">EdgeGrip Lite</h3>
-              <div class="price-line"><span class="price-num">$0</span></div>
-              <div class="price-note">Portable Windows 10/11 x64 ZIP (includes .NET 10 runtime)</div>
-              <ul>
-                <li>12dp outward Smart Hover grips on all 8 edges &amp; corners</li>
-                <li>Scrollbar &amp; Close (<code>×</code>) inward safety guard</li>
-                <li>Anti-jitter hysteresis &amp; first-frame scroll passthrough</li>
-                <li>Mixed-DPI multi-monitor awareness &amp; fullscreen auto-pause</li>
-                <li>Global pause shortcut (<code>Ctrl+Alt+Shift+E</code>) &amp; bilingual UI</li>
-              </ul>
-            </div>
-            <a id="btn-lite" class="btn" href="https://github.com/asphyxiaccx/EdgeGrip/releases/latest" target="_blank" rel="noopener">Download EdgeGrip Lite (Free)</a>
-          </div>
-
-          <div class="plan pro">
-            <div>
-              <div class="plan-badge">Early Bird · One-Time Purchase</div>
-              <h3 style="margin:0;font-size:1.35rem;">EdgeGrip Pro</h3>
-              <div class="price-line">
-                <span class="price-num">$9.99</span>
-                <span class="price-old">$12.99</span>
-              </div>
-              <div class="price-note">Pay once · Keep forever · Includes all v1.x updates · 14-day refund</div>
-              <ul>
-                <li>Everything in EdgeGrip Lite</li>
-                <li><strong>Alt / Win / Ctrl+Alt / Mouse Side-Button</strong> 3×3 resize &amp; move from anywhere inside a window</li>
-                <li><strong>Magnetic Edge Braking</strong> (0%–70% adjustable slowdown)</li>
-                <li><strong>Persistent Ambient Corners</strong> subtle always-on guides</li>
-                <li><strong>Per-App Blocklist &amp; Force-Allow Rules</strong> + Admin restart</li>
-              </ul>
-            </div>
-            <a id="btn-pro" class="btn primary" href="mailto:ccx1@ccx123.com?subject=EdgeGrip%20Pro%20Early%20Access">Buy EdgeGrip Pro — $9.99</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="verify">
-        <div class="sec-head">
-          <div class="sec-tag">Transparency &amp; Integrity</div>
-          <h2>SmartScreen Note &amp; SHA-256 Verification</h2>
-          <p>EdgeGrip is built by an independent solo student developer. Until revenue justifies a $400/yr code-signing certificate, Windows Defender SmartScreen may show an "Unknown publisher" dialog on first run.</p>
-        </div>
-        <div class="verify-box">
-          <h3>How to launch &amp; verify EdgeGrip v1.0.1</h3>
-          <p style="margin:0 0 16px;color:#cbd5e1;font-size:0.94rem;">
-            1. Extract the ZIP archive and verify its SHA-256 hash in PowerShell (<code>Get-FileHash -Algorithm SHA256 .\EdgeGrip.exe</code>).<br/>
-            2. If SmartScreen appears, click <strong>More info</strong> → <strong>Run anyway</strong>.<br/>
-            3. Public malware scan: <span id="vt-slot" class="mono" style="color:#7dd3fc;">VirusTotal link updated on each release</span>
-          </p>
-          <img src="./assets/screenshots/04_smartscreen_guide.png" alt="Two-step Windows SmartScreen More info and Run anyway guide" style="width:100%;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;" loading="lazy" />
-          <div class="hash-pre mono"><strong>v1.0.1 Official SHA-256 Checksums (CHECKSUMS-SHA256.txt)</strong>
-2744B905F3A501F594AE9636A8AB791ECFF0DF29156A5D59F6822EDAE89502D0  EdgeGrip-Lite-v1.0.1-win-x64-portable.zip
-1274D4429FF36EF47838CC100620D9DDA99C09E0EAAD2C210D6B441F21E1EF88  EdgeGrip-Lite-v1.0.1-win-x64-portable.zip/EdgeGrip.exe
-1D043D0E6DC93F5F12CE6CD098081CB711B154A99810E0DBB94C0701599A031B  EdgeGrip-Pro-v1.0.1-win-x64-portable.zip
-646B82491EC77B4889255586095EFC2AB958642BA18AA9E23DAADD0A3D9EB19A  EdgeGrip-Pro-v1.0.1-win-x64-portable.zip/EdgeGrip.exe
-DC31B159C75B4BABD2C51CE2FAE6578678FC163818FB549A8A76312BDC58536D  EdgeGrip-Lite-v1.0.1-win-x64-fd.zip</div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <div class="sec-head">
-          <div class="sec-tag">FAQ</div>
-          <h2>Common Questions</h2>
-        </div>
-        <div class="faq-grid">
-          <article class="card">
-            <h3>Does EdgeGrip inject DLLs or edit the registry?</h3>
-            <p>Never. It uses standard Win32 layered overlay windows, <code>SetWinEventHook</code>, and <code>DwmGetWindowAttribute</code>. Exit and delete the folder to remove it completely.</p>
-          </article>
-          <article class="card">
-            <h3>Will it interfere with fullscreen games?</h3>
-            <p>No. EdgeGrip detects fullscreen windows, RDP/Parsec sessions, and elevated apps automatically, and lets you pause instantly with <code>Ctrl+Alt+Shift+E</code>.</p>
-          </article>
-          <article class="card">
-            <h3>What about refunds and support?</h3>
-            <p>Every Pro purchase includes a <strong>14-day no-questions-asked full refund</strong>. Email <a href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a> with your receipt or open a GitHub issue with copied diagnostics.</p>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <span>© 2026 CCX Systems Lab (Chuxuan Cheng) · EdgeGrip for Windows 10/11 x64</span>
-      <div class="foot-links">
-        <a href="./terms.html">Terms of Service</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./refund.html">14-Day Refund Policy</a>
-        <a href="mailto:ccx1@ccx123.com">Support (ccx1@ccx123.com)</a>
-      </div>
-    </footer>
-  </div>
-</body>
-</html>
+<header class="wrap">
+<a href="./" class="brand" aria-label="EdgeGrip home"><svg class="mark" viewBox="0 0 40 40" fill="none"><path d="M4 21V9Q4 4 9 4H21M36 19V31Q36 36 31 36H19" stroke="#65f6df" stroke-width="4.2"/><path d="M12 27L28 11M17 11H28V22M12 16V27H23" stroke="currentColor" stroke-width="3.6"/></svg> EdgeGrip</a>
+<nav><a href="#demo">Demo</a><a href="#screenshots">Screenshots</a><a href="#pricing">Pricing</a><a href="#verify">Verify</a><a href="#faq">FAQ</a></nav>
+<a class="btn" href="#pricing">Get EdgeGrip ↗</a>
+</header>
+<main class="wrap">
+<section class="hero" id="play">
+<div class="intro">
+<div class="kicker">Windows 10 / 11 · x64 · v1.0.1</div>
+<h1>Grab the edge.<br><span>Skip the hunt.</span></h1>
+<p>Resize windows with a 12dp grip just outside the border. Your scrollbar and close button stay clear. With Pro, hold Alt and right-drag anywhere inside.</p>
+<div class="actions"><a class="btn primary" href="#pricing">Get Lite free →</a><a class="btn" href="#demo">▷　Watch 15s</a></div>
+<div class="small">Free forever on Lite　·　Pro $9.99 one-time</div>
+</div>
+<div class="shell" role="group" aria-label="Interactive playground">
+<div class="tools" role="group" aria-label="Choose a window resizing mode">
+<button aria-pressed="false">Default Win11<span>4px</span></button>
+<button aria-pressed="true">EdgeGrip Lite<span>12dp Outward</span></button>
+<button aria-pressed="false">EdgeGrip Pro<span>Alt/Right-Drag</span></button>
+</div>
+<div class="desk" id="arena" tabindex="0" role="group" aria-label="Window simulation. Use arrow keys to resize. Shift and arrows move. Escape cancels a drag." aria-describedby="hint"></div>
+<div class="status"><div class="hint" id="hint" aria-live="polite">Drag the glowing edge to resize.</div><span id="size"></span><button id="reset" title="Reset window size and position">↺ Reset</button></div>
+</div>
+</section>
+<div class="metrics">
+<div><b>~18 MB</b><span>Idle memory</span></div><div><b>~0.02 ms</b><span>Input passthrough</span></div><div><b>0</b><span>DLL injections</span></div><div><b>78+</b><span>Automated tests passed</span></div>
+</div>
+<section id="demo" class="split">
+<div><div class="kicker">15-second demo</div><h2>Give the scrollbar some space.</h2>
+<p>Smart Hover lights up all eight edges and corners as you approach. On the right edge and top-right corner, it reaches just 2dp inward to protect the scrollbar and ×.</p>
+<p>Anti-jitter hysteresis keeps your grip steady. Scroll or right-click and the overlay steps aside on the first frame.</p></div>
+<div><video id="movie" width="1280" height="720" muted autoplay loop playsinline controls preload="metadata" poster="assets/screenshots/01_outward_grip.png?v=101b" aria-label="A missed resize, an outward grip, then Alt and right-drag inside a window"><source src="assets/demo-15s.mp4?v=101b" type="video/mp4"><a href="assets/demo-15s.gif">Watch the GIF</a></video><img hidden id="fallback" alt="Animated EdgeGrip resize demonstration"></div>
+</section>
+<section id="screenshots"><div class="kicker">Visual guide</div><h2>From first grip to fine control.</h2>
+<div class="gallery"><button><img src="assets/screenshots/01_outward_grip.png?v=101b" loading="lazy" width="1280" height="720" alt="4px Windows border compared to a 12dp outward grip"><span class="line">Outward grips<span>01 ↗</span></span></button>
+<button><img src="assets/screenshots/02_alt_drag.png?v=101b" loading="lazy" width="1280" height="720" alt="Pro 3 by 3 zones and the edge slowdown curve"><span class="line">Alt + right-drag<span>02 ↗</span></span></button>
+<button><img src="assets/screenshots/03_settings_en.png?v=101b" loading="lazy" width="1280" height="720" alt="Illustrated English settings and system tray"><span class="line">Settings and tray<span>03 ↗</span></span></button>
+<button><img src="assets/screenshots/04_smartscreen_guide.png?v=101b" loading="lazy" width="1280" height="720" alt="Verify SHA-256 and review SmartScreen before launch"><span class="line">First launch<span>04 ↗</span></span></button></div></section>
+<dialog id="viewer" aria-label="Enlarged screenshot"><button class="btn" id="dismiss">Close ×</button><img alt=""></dialog>
+<section id="pricing"><div class="kicker">Pricing</div><h2>Start free. Upgrade once.</h2>
+<div class="plans"><article class="plan">
+<div class="line"><h3>EdgeGrip Lite</h3><span>FREE FOREVER</span></div>
+<div class="price">$0 <small>/ no account needed</small></div><p>Portable ZIP with the .NET 10 runtime.</p>
+<ul><li>12dp outward Smart Hover grips</li><li>2dp right-edge and top-right protection</li><li>Anti-jitter lock and first-frame wheel and right-click passthrough</li><li>Per-Monitor V2 scaling across mixed-DPI displays</li><li>Automatic silence in fullscreen games, RDP and Parsec</li><li>English and Simplified Chinese · <kbd>Ctrl+Alt+Shift+E</kbd> to pause or resume</li></ul>
+<a class="btn" href="mailto:ccx1@ccx123.com?subject=EdgeGrip%20Lite%20v1.0.1%20Portable%20Request">Request free Lite by email ↗</a>
+</article>
+<article class="plan">
+<div class="line"><h3>EdgeGrip Pro</h3><span>EARLY BIRD</span></div>
+<div class="price">$9.99 <small>/ one-time · $12.99 standard</small></div><p>All v1.x updates. No subscription.</p>
+<ul><li>Everything in Lite</li><li>3×3 resize zones and move from anywhere with Alt, Win, Ctrl+Alt or a mouse side button (X1/X2)</li><li>Edge Braking with 0%–70% slowdown and automatic fast-flick bypass</li><li>Always-on, faint corner guides</li><li>App blocklist and allowlist, plus one-click restart as administrator</li><li>14-day, no-questions-asked <a class="link" href="refund.html">refund</a></li></ul>
+<a class="btn primary" href="mailto:ccx1@ccx123.com?subject=EdgeGrip%20Pro%20Early%20Access">Request Pro by email · $9.99 ↗</a>
+</article></div></section>
+<section id="verify"><div class="kicker">SmartScreen &amp; SHA-256</div><h2>Check your copy.</h2>
+<div class="panel">
+<h3>Before the first launch</h3><br>
+<p>Extract the ZIP. Open PowerShell in the extracted folder and compare the result below with the <b>EdgeGrip.exe</b> entry for your edition. To check the ZIP itself, substitute the archive path. A match confirms file integrity only.</p>
+<pre>Get-FileHash -Algorithm SHA256 .\EdgeGrip.exe</pre>
+<p>If a hash differs, stop and <a class="link" href="mailto:ccx1@ccx123.com">contact support</a>. An unsigned build may trigger a SmartScreen warning. Only continue if you trust the source and the hashes match.</p>
+<p style="margin:16px 0 22px;color:#fff">1. Select <b>More info</b>　 →　 2. Select <b>Run anyway</b> if available.</p>
+<details open><summary>v1.0.1 · SHA-256 checksums</summary><div id="hashes"><div>EdgeGrip-Lite-v1.0.1-win-x64-portable.zip<br><code>2744B905F3A501F594AE9636A8AB791ECFF0DF29156A5D59F6822EDAE89502D0</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-portable.zip">Copy</button></div>
+<div>EdgeGrip-Lite-v1.0.1-win-x64-portable.zip/EdgeGrip.exe<br><code>1274D4429FF36EF47838CC100620D9DDA99C09E0EAAD2C210D6B441F21E1EF88</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-portable.zip/EdgeGrip.exe">Copy</button></div>
+<div>EdgeGrip-Pro-v1.0.1-win-x64-portable.zip<br><code>1D043D0E6DC93F5F12CE6CD098081CB711B154A99810E0DBB94C0701599A031B</code><button aria-label="Copy checksum for EdgeGrip-Pro-v1.0.1-win-x64-portable.zip">Copy</button></div>
+<div>EdgeGrip-Pro-v1.0.1-win-x64-portable.zip/EdgeGrip.exe<br><code>646B82491EC77B4889255586095EFC2AB958642BA18AA9E23DAADD0A3D9EB19A</code><button aria-label="Copy checksum for EdgeGrip-Pro-v1.0.1-win-x64-portable.zip/EdgeGrip.exe">Copy</button></div>
+<div>EdgeGrip-Lite-v1.0.1-win-x64-fd.zip<br><code>DC31B159C75B4BABD2C51CE2FAE6578678FC163818FB549A8A76312BDC58536D</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-fd.zip">Copy</button></div>
+<div>EdgeGrip-Lite-v1.0.1-win-x64-fd.zip/EdgeGrip.exe<br><code>48B698180FA1CFB9B96DDF3F85892140C7562CA2CD8F1A9B1881FE012D5E19BD</code><button aria-label="Copy checksum for EdgeGrip-Lite-v1.0.1-win-x64-fd.zip/EdgeGrip.exe">Copy</button></div></div></details>
+</div></section>
+<section id="faq"><div class="kicker">FAQ</div><h2>Common questions</h2>
+<details><summary>How close is the playground to Windows?</summary><p>It simulates a 4px border and maps 12dp to 12 browser pixels. Actual hit areas depend on your app and display scaling. Select Pro to try the grid with a finger or right-drag. In the app, use Alt + right-drag to resize and Alt + left-drag to move.</p></details>
+<details><summary>Does EdgeGrip change Windows or send data?</summary><p>EdgeGrip runs 100% offline, with no telemetry, DLL injection or registry changes. It uses native C# / .NET 10 and Win32 overlays. Exit the tray app and remove the portable folder to uninstall.</p></details>
+<details><summary>Will it get in the way of games or remote desktops?</summary><p>EdgeGrip automatically goes quiet in fullscreen games and RDP or Parsec sessions. Press Ctrl+Alt+Shift+E to pause or resume manually.</p></details>
+<details><summary>How do I get support or a refund?</summary><p>Email <a class="link" href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a> with your order number or purchase email within 14 calendar days of purchase for a full Pro refund. No explanation required.</p></details>
+</section></main>
+<footer class="wrap"><a href="/">© 2026 CCX Systems Lab / Chuxuan Cheng</a>
+<nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund policy</a><a href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a></nav></footer>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const arena=$('#arena'),hint=$('#hint'),size=$('#size'),modes=all('.tools button');
+arena.innerHTML=app('sample','lite');
+const win=$('#sample'),thumb=$('.thumb'),close=$('.chrome i:last-child'),beam=$('.beam'),picture=$('.art svg');
+win.insertAdjacentHTML('beforeend','<div class="guide">'+arrow(5).replace('M5 18H31','M15 8L5 18 15 28M5 18H31')+'</div>');
+const guide=$('.guide'),dirs=['nw','n','ne','w','move','e','sw','s','se'];
+const messages=['Try the thin 4px border. Watch the scrollbar and ×.','Drag the glowing grip outside any edge.','Drag a zone or right-drag to resize. Center moves.'];
+let mode=1,box,drag=null,scroll=0,shown=true;
+const clamp=(v,l,h)=>Math.min(Math.max(v,l),h);
+function paint(b){
+ box=b;
+ Object.assign(win.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'});
+ size.textContent=Math.round(b.w)+' × '+Math.round(b.h);
+}
+function scrollToOffset(val){
+ scroll=clamp(val,0,1);
+ thumb.style.transform='translateY('+(scroll*135)+'%)';
+ picture.style.transform=scroll?'scale(1.16) translateY('+(-6.5*scroll)+'%)':'';
+}
+function reset(){
+ drag=null;shown=true;
+ let w=Math.round(arena.clientWidth*.68),h=Math.round(arena.clientHeight*.65);
+ paint({w,h,x:Math.round((arena.clientWidth-w)/2),y:Math.round((arena.clientHeight-h)/2)});
+ scrollToOffset(0);
+ win.className='win '+['default','lite','pro'][mode];
+ modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+ preview(mode===1?'e':mode===2?'se':'');
+ hint.textContent=messages[mode];
+}
+function preview(d){
+ const risky=d==='scroll'||d==='close',dir=dirs.includes(d);
+ arena.style.cursor=dir?(d==='move'?'move':d+'-resize'):risky?'pointer':'default';
+ win.classList.toggle('thin',mode===0&&dir);
+ win.classList.toggle('dim',!d&&!shown);
+ thumb.classList.toggle('lit',d==='scroll');close.classList.toggle('lit',d==='close');
+ guide.hidden=mode!==1||!shown;
+ beam.hidden=!['n','s','e','w'].includes(d);
+ beam.style.cssText=d==='n'||d==='s'?
+  'width:76%;height:12px;right:12%;border:0;top:'+(d==='n'?'-12px':'100%')+';background:linear-gradient(#64f6e060,#64f6e0ca)':
+  'right:'+(d==='w'?'100%':'-12px');
+ all('.nine div').forEach((el,i)=>el.classList.toggle('sel',dirs[i]===d));
+ if(mode===1)all('.aura b').forEach((el,i)=>el.style.borderColor=['nw','ne','sw','se'][i]===d?'white':'');
+}
+function hit(e){
+ const r=win.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,w=r.width,h=r.height;
+ const inside=x>=0&&y>=0&&x<w&&y<h;
+ if(mode===2&&inside){
+  if(e.altKey&&e.button===0&&e.type==='pointerdown')return 'move';
+  return dirs[Math.floor(y*3/h)*3+Math.floor(x*3/w)];
+ }
+ const out=mode?12:4,inner=mode?2:0;
+ if(x< -out||x>w+out||y< -out||y>h+out)return '';
+ const left=x<=inner,right=x>=w-inner,top=y<=inner,bottom=y>=h-inner;
+ if(left||right||top||bottom){
+  const k=mode?21:8;
+  return (y<k?'n':y>h-k?'s':'')+(x<k?'w':x>w-k?'e':'');
+ }
+ if(!mode&&inside){
+  if(x>w-close.offsetWidth&&y<close.offsetHeight)return 'close';
+  if(x>w-14&&y>=close.offsetHeight)return 'scroll';
+ }
+ return '';
+}
+function move(d,b,dx,dy){
+ const pad=17,W=arena.clientWidth-pad,H=arena.clientHeight-pad;
+ let {x,y,w,h}=b;
+ if(d==='move'){
+  x=clamp(x+dx,pad,W-w);y=clamp(y+dy,pad,H-h)
+ }else{
+  let right=x+w,bottom=y+h,minW=Math.min(198,arena.clientWidth*.62);
+  if(d.includes('e'))right=clamp(right+dx,x+minW,W);
+  if(d.includes('w'))x=clamp(x+dx,pad,right-minW);
+  if(d.includes('s'))bottom=clamp(bottom+dy,y+119,H);
+  if(d.includes('n'))y=clamp(y+dy,pad,bottom-119);
+  w=right-x;h=bottom-y;
+ }
+ paint({x,y,w,h});
+}
+arena.addEventListener('pointerdown',e=>{
+ if(drag||!e.isPrimary||e.button!==0&&!(mode===2&&e.button===2))return;
+ const d=hit(e);
+ if(!d)return;
+ e.preventDefault();arena.focus({preventScroll:true});
+ shown=false;preview(d);
+ if(d==='close'){hint.textContent='That was the close button. Try Lite.';return}
+ drag={d,id:e.pointerId,b:box,x:e.clientX,y:e.clientY,scroll};
+ arena.setPointerCapture(e.pointerId);
+ hint.textContent=d==='scroll'?'You caught the scrollbar. Try Lite.':d==='move'?'Moving the window…':'Resizing…';
+});
+arena.addEventListener('pointermove',e=>{
+ if(!drag){
+  const d=hit(e);
+  if(d)shown=false;
+  preview(d);return;
+ }
+ if(e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(drag.d==='scroll')scrollToOffset(drag.scroll+dy/(box.h*.38));
+ else move(drag.d,drag.b,dx,dy);
+});
+function finish(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const {d,id}=drag;drag=null;
+ if(arena.hasPointerCapture(id))arena.releasePointerCapture(id);
+ if(d!=='scroll')hint.textContent=messages[mode];
+ preview(e.pointerType==='touch'?'':hit(e));
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>arena.addEventListener(name,finish));
+arena.addEventListener('pointerleave',()=>{if(!drag)preview(shown&&mode===1?'e':'')});
+arena.addEventListener('contextmenu',e=>{if(mode===2)e.preventDefault()});
+arena.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(drag){paint(drag.b);scrollToOffset(drag.scroll);finish({pointerId:drag.id,pointerType:'touch'})}return}
+ const delta={ArrowRight:[10,0],ArrowLeft:[-10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
+ if(delta&&!drag){e.preventDefault();move(e.shiftKey?'move':'se',box,...delta)}
+});
+modes.forEach((b,i)=>b.onclick=()=>{mode=i;reset()});
+$('#reset').onclick=reset;
+new ResizeObserver(reset).observe(arena);reset();
+const modal=$('#viewer');
+all('.gallery button').forEach(b=>b.onclick=()=>{
+ const img=b.querySelector('img');$('#viewer img').src=img.src;$('#viewer img').alt=img.alt;modal.showModal()
+});
+$('#dismiss').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+all('#hashes button').forEach(b=>b.onclick=async()=>{
+ const code=b.previousElementSibling;
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}
+ catch{const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);b.textContent='Selected'}
+ setTimeout(()=>b.textContent='Copy',1800)
+});
+const video=$('#movie'),gif=$('#fallback');
+function fallback(){video.hidden=true;gif.src='assets/demo-15s.gif?v=101b';gif.hidden=false}
+video.querySelector('source').addEventListener('error',fallback);video.addEventListener('error',fallback);
+if(video.error||!video.canPlayType('video/mp4'))fallback();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause()}
+})();
+</script>
+</body></html>
