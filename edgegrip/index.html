@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EdgeGrip — Effortless Outward Window Resize Handles for Windows 10/11</title>
+  <meta name="description" content="Stop missing Windows 11's invisible 4px window borders. Native C#/.NET 10 utility (~18 MB RAM, zero DLL injection) with 12dp outward grips, scrollbar/Close protection, and Alt+Right-Drag anywhere." />
+  <meta property="og:title" content="EdgeGrip — Stop Fighting Windows 11's 4px Window Borders" />
+  <meta property="og:description" content="Native C# outward window resize handles + Alt-drag anywhere for Windows 10/11. Free Lite edition; Pro $9.99 one-time." />
+  <meta property="og:image" content="https://ccx123.com/edgegrip/assets/cover-630x500.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1626;
+      --surface-2: #151f35;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #edf4ff;
+      --muted: #98a8c0;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --radius: 16px;
+      --max: 1060px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(920px 480px at 80% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(760px 400px at 10% 8%, rgba(52, 211, 153, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 28px 24px 80px; }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .brand:hover { text-decoration: none; }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #bae6fd; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 500;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 auto 18px; max-width: 18ch;
+      font-size: clamp(2.15rem, 4.8vw, 3.45rem);
+      line-height: 1.1; letter-spacing: -0.035em; font-weight: 800;
+    }
+    h1 span { color: var(--accent); }
+    .lead {
+      margin: 0 auto 28px; max-width: 62ch;
+      color: var(--muted); font-size: 1.08rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 0.98rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: rgba(56, 189, 248, 0.6); background: var(--surface-2); text-decoration: none; transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #04111a; border-color: transparent; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.25);
+    }
+    .btn.primary:hover { filter: brightness(1.07); }
+    .sub-meta { font-size: 0.85rem; color: var(--muted); }
+
+    .demo-frame {
+      margin: 34px auto 0; max-width: 920px;
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      background: #0b1120;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+    .demo-frame video, .demo-frame img { display: block; width: 100%; height: auto; }
+
+    .stats {
+      margin: 34px auto 0; max-width: 920px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 14px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); font-weight: 800; }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    section { margin-top: 72px; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 30px; }
+    .sec-tag { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    h2 { margin: 8px 0 10px; font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -0.025em; font-weight: 800; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, rgba(21, 31, 53, 0.78), rgba(15, 22, 38, 0.95));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .shot-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+    }
+    .shot-card img { display: block; width: 100%; height: auto; }
+    .shot-cap { padding: 14px 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .shot-cap strong { color: var(--text); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; max-width: 840px; margin: 0 auto; }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan.pro {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.11), var(--surface) 45%);
+      box-shadow: 0 22px 54px rgba(14, 165, 233, 0.14);
+    }
+    .plan-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4);
+      margin-bottom: 12px; width: fit-content;
+    }
+    .price-line { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 6px; }
+    .price-num { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; }
+    .price-old { font-size: 1.05rem; color: var(--muted); text-decoration: line-through; }
+    .price-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .plan ul { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.93rem; color: #d5e2f5; }
+    .plan li::before { content: "✓ "; color: var(--accent-2); font-weight: 700; margin-right: 4px; }
+    .plan .btn { width: 100%; }
+
+    .verify-box {
+      background: #0b1120; border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 24px 26px;
+    }
+    .verify-box h3 { margin: 0 0 10px; color: #fde68a; font-size: 1.08rem; }
+    .hash-pre {
+      background: #060911; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-size: 0.78rem; color: #bae6fd; line-height: 1.7;
+      margin: 14px 0;
+    }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+    footer {
+      margin-top: 76px; padding-top: 26px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      font-size: 0.87rem; color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: var(--muted); }
+    .foot-links a:hover { color: var(--text); }
+
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/edgegrip/">
+        <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect x="17" y="17" width="30" height="30" rx="6" fill="none" stroke="#e2f2ff" stroke-width="3.4"/>
+          <g stroke="#38bdf8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M 8 22 L 8 10 Q 8 8 10 8 L 22 8"/>
+            <path d="M 42 8 L 54 8 Q 56 8 56 10 L 56 22"/>
+            <path d="M 56 42 L 56 54 Q 56 56 54 56 L 42 56"/>
+            <path d="M 22 56 L 10 56 Q 8 56 8 54 L 8 42"/>
+          </g>
+        </svg>
+        <span>EdgeGrip</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#verify">SmartScreen &amp; SHA-256</a>
+        <a href="/">CCX Systems Lab</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="margin-top:0;">
+        <div class="pill">v1.0.1 · Windows 10/11 x64 · Native C# / .NET 10</div>
+        <h1>Stop Fighting Windows 11's <span>4px</span> Window Borders.</h1>
+        <p class="lead">
+          Modern borderless apps (Chrome, VS Code, Discord, Electron) leave an invisible 4–6px resize strip sandwiched right against the scrollbar and Close (<code>×</code>) button.
+          <strong>EdgeGrip</strong> adds 12dp outward resize handles and <code>Alt+Right-Drag</code> anywhere — in ~18 MB RAM with zero DLL injection.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#pricing">Get EdgeGrip Pro — $9.99 One-Time</a>
+          <a class="btn" href="#pricing">Download Free Lite</a>
+        </div>
+        <div class="sub-meta">100% Offline &amp; Portable · No Subscriptions · 14-Day No-Questions-Asked Refund</div>
+
+        <div class="demo-frame">
+          <video autoplay loop muted playsinline poster="./assets/screenshots/01_outward_grip.png">
+            <source src="./assets/demo-15s.mp4" type="video/mp4" />
+            <img src="./assets/demo-15s.gif" alt="EdgeGrip 15-second demo showing outward grips and Alt+Right-Drag resizing" />
+          </video>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>~18 MB</strong><span>Idle RAM Footprint</span></div>
+          <div class="stat"><strong>0.02 ms</strong><span>Click &amp; Scroll Passthrough</span></div>
+          <div class="stat"><strong>0%</strong><span>Telemetry / DLL Injection</span></div>
+          <div class="stat"><strong>78+</strong><span>Automated Core &amp; UI Tests</span></div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="sec-head">
+          <div class="sec-tag">Engineered for Precision</div>
+          <h2>Built like a native Win32 system component, not another heavy wrapper.</h2>
+          <p>Every geometric boundary, DPI scale transition, and mouse hook fast-path is covered by deterministic automated tests.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>12dp Outward Grip Zones</h3>
+            <p>Expands the grab hitbox <em>outside</em> the window edge while clamping inward to just 2dp on the right and top-right — protecting scrollbars and the Close (<code>×</code>) button.</p>
+          </article>
+          <article class="card">
+            <h3>Anti-Jitter Hysteresis</h3>
+            <p>Small pointer tremors won't drop your grab mid-aim, while fast mouse swipes (&gt;900 dp/s) pass straight through without sticky overlays.</p>
+          </article>
+          <article class="card">
+            <h3>First-Frame Passthrough</h3>
+            <p>Scroll or right-click directly over a grip and the layered overlay hides synchronously in ~0.02 ms so your very first input lands natively on the underlying app.</p>
+          </article>
+          <article class="card">
+            <h3>Alt / Side-Button Anywhere (Pro)</h3>
+            <p>Hold <code>Alt</code>, <code>Win</code>, <code>Ctrl+Alt</code>, or Mouse X1/X2 anywhere inside a window to resize by 3×3 zone or move windows without hunting for any border.</p>
+          </article>
+          <article class="card">
+            <h3>Magnetic Edge Braking (Pro)</h3>
+            <p>Gently dampens pointer velocity near edges so you land on the handle effortlessly — automatically bypassed on fast flicks.</p>
+          </article>
+          <article class="card">
+            <h3>Per-Monitor V2 DPI &amp; Safe Boundaries</h3>
+            <p>Handles mixed 100%/150%/175% displays, respects taskbars and sidebars, auto-silences in fullscreen games and RDP/Parsec, and never modifies Windows registry settings.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <div class="sec-head">
+          <div class="sec-tag">Visual Walkthrough</div>
+          <h2>See how EdgeGrip feels in daily Windows 11 workflows.</h2>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot-card" style="margin:0;">
+            <img src="./assets/screenshots/01_outward_grip.png" alt="Default Windows 11 4px border vs EdgeGrip 12dp outward grip" loading="lazy" />
+            <figcaption class="shot-cap"><strong>Outward Grip vs. Default 4px Border</strong><span>Never hijack scrollbars or misclick ×</span></figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0;">
+            <img src="./assets/screenshots/02_alt_drag.png" alt="EdgeGrip Pro 3x3 smart zone Alt+Right-Drag anywhere resizing" loading="lazy" />
+            <figcaption class="shot-cap"><strong>Pro: 3×3 Anywhere Modifier Drag &amp; Edge Braking</strong><span>Resize or move from inside any window</span></figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0;">
+            <img src="./assets/screenshots/03_settings_en.png" alt="EdgeGrip bilingual WinForms settings window and system tray menu" loading="lazy" />
+            <figcaption class="shot-cap"><strong>Live Settings &amp; Unobtrusive System Tray</strong><span>English &amp; Simplified Chinese, instant apply</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="sec-head">
+          <div class="sec-tag">Simple One-Time Pricing</div>
+          <h2>Try Lite free forever. Upgrade once if Pro saves your wrists.</h2>
+          <p>No accounts, no recurring subscriptions, no DRM lock-in. Portable ZIP runs straight from any folder.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="plan">
+            <div>
+              <div class="plan-badge" style="background:rgba(148,163,184,0.14);color:#cbd5e1;border-color:rgba(148,163,184,0.3);">Free Forever</div>
+              <h3 style="margin:0;font-size:1.35rem;">EdgeGrip Lite</h3>
+              <div class="price-line"><span class="price-num">$0</span></div>
+              <div class="price-note">Portable Windows 10/11 x64 ZIP (includes .NET 10 runtime)</div>
+              <ul>
+                <li>12dp outward Smart Hover grips on all 8 edges &amp; corners</li>
+                <li>Scrollbar &amp; Close (<code>×</code>) inward safety guard</li>
+                <li>Anti-jitter hysteresis &amp; first-frame scroll passthrough</li>
+                <li>Mixed-DPI multi-monitor awareness &amp; fullscreen auto-pause</li>
+                <li>Global pause shortcut (<code>Ctrl+Alt+Shift+E</code>) &amp; bilingual UI</li>
+              </ul>
+            </div>
+            <a id="btn-lite" class="btn" href="https://github.com/asphyxiaccx/EdgeGrip/releases/latest" target="_blank" rel="noopener">Download EdgeGrip Lite (Free)</a>
+          </div>
+
+          <div class="plan pro">
+            <div>
+              <div class="plan-badge">Early Bird · One-Time Purchase</div>
+              <h3 style="margin:0;font-size:1.35rem;">EdgeGrip Pro</h3>
+              <div class="price-line">
+                <span class="price-num">$9.99</span>
+                <span class="price-old">$12.99</span>
+              </div>
+              <div class="price-note">Pay once · Keep forever · Includes all v1.x updates · 14-day refund</div>
+              <ul>
+                <li>Everything in EdgeGrip Lite</li>
+                <li><strong>Alt / Win / Ctrl+Alt / Mouse Side-Button</strong> 3×3 resize &amp; move from anywhere inside a window</li>
+                <li><strong>Magnetic Edge Braking</strong> (0%–70% adjustable slowdown)</li>
+                <li><strong>Persistent Ambient Corners</strong> subtle always-on guides</li>
+                <li><strong>Per-App Blocklist &amp; Force-Allow Rules</strong> + Admin restart</li>
+              </ul>
+            </div>
+            <a id="btn-pro" class="btn primary" href="mailto:ccx1@ccx123.com?subject=EdgeGrip%20Pro%20Early%20Access">Buy EdgeGrip Pro — $9.99</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="verify">
+        <div class="sec-head">
+          <div class="sec-tag">Transparency &amp; Integrity</div>
+          <h2>SmartScreen Note &amp; SHA-256 Verification</h2>
+          <p>EdgeGrip is built by an independent solo student developer. Until revenue justifies a $400/yr code-signing certificate, Windows Defender SmartScreen may show an "Unknown publisher" dialog on first run.</p>
+        </div>
+        <div class="verify-box">
+          <h3>How to launch &amp; verify EdgeGrip v1.0.1</h3>
+          <p style="margin:0 0 16px;color:#cbd5e1;font-size:0.94rem;">
+            1. Extract the ZIP archive and verify its SHA-256 hash in PowerShell (<code>Get-FileHash -Algorithm SHA256 .\EdgeGrip.exe</code>).<br/>
+            2. If SmartScreen appears, click <strong>More info</strong> → <strong>Run anyway</strong>.<br/>
+            3. Public malware scan: <span id="vt-slot" class="mono" style="color:#7dd3fc;">VirusTotal link updated on each release</span>
+          </p>
+          <img src="./assets/screenshots/04_smartscreen_guide.png" alt="Two-step Windows SmartScreen More info and Run anyway guide" style="width:100%;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;" loading="lazy" />
+          <div class="hash-pre mono"><strong>v1.0.1 Official SHA-256 Checksums (CHECKSUMS-SHA256.txt)</strong>
+2744B905F3A501F594AE9636A8AB791ECFF0DF29156A5D59F6822EDAE89502D0  EdgeGrip-Lite-v1.0.1-win-x64-portable.zip
+1274D4429FF36EF47838CC100620D9DDA99C09E0EAAD2C210D6B441F21E1EF88  EdgeGrip-Lite-v1.0.1-win-x64-portable.zip/EdgeGrip.exe
+1D043D0E6DC93F5F12CE6CD098081CB711B154A99810E0DBB94C0701599A031B  EdgeGrip-Pro-v1.0.1-win-x64-portable.zip
+646B82491EC77B4889255586095EFC2AB958642BA18AA9E23DAADD0A3D9EB19A  EdgeGrip-Pro-v1.0.1-win-x64-portable.zip/EdgeGrip.exe
+DC31B159C75B4BABD2C51CE2FAE6578678FC163818FB549A8A76312BDC58536D  EdgeGrip-Lite-v1.0.1-win-x64-fd.zip</div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="sec-head">
+          <div class="sec-tag">FAQ</div>
+          <h2>Common Questions</h2>
+        </div>
+        <div class="faq-grid">
+          <article class="card">
+            <h3>Does EdgeGrip inject DLLs or edit the registry?</h3>
+            <p>Never. It uses standard Win32 layered overlay windows, <code>SetWinEventHook</code>, and <code>DwmGetWindowAttribute</code>. Exit and delete the folder to remove it completely.</p>
+          </article>
+          <article class="card">
+            <h3>Will it interfere with fullscreen games?</h3>
+            <p>No. EdgeGrip detects fullscreen windows, RDP/Parsec sessions, and elevated apps automatically, and lets you pause instantly with <code>Ctrl+Alt+Shift+E</code>.</p>
+          </article>
+          <article class="card">
+            <h3>What about refunds and support?</h3>
+            <p>Every Pro purchase includes a <strong>14-day no-questions-asked full refund</strong>. Email <a href="mailto:ccx1@ccx123.com">ccx1@ccx123.com</a> with your receipt or open a GitHub issue with copied diagnostics.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 CCX Systems Lab (Chuxuan Cheng) · EdgeGrip for Windows 10/11 x64</span>
+      <div class="foot-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./refund.html">14-Day Refund Policy</a>
+        <a href="mailto:ccx1@ccx123.com">Support (ccx1@ccx123.com)</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
